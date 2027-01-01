@@ -6,11 +6,6 @@ default:
     model: qwen3.5:9b
 
 tasks:
-  - id: research
-    kind: agentic
-    input: Investigate the feature
-  - id: implementation
-    kind: agentic
-    dependsOn:
-      - research
-    input: Implement the feature.
+  - id: test
+    kind: shell
+    input: echo "hello"

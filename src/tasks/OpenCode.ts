@@ -27,6 +27,7 @@ export class OpenCodeTask implements AgenticTask {
     return {
       success: true,
       output: result.payload.text,
+      taskId: this.id,
     };
   }
 }

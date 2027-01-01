@@ -2,6 +2,7 @@ export type TaskResults = {
   success: boolean,
   output?: string,
   error?: string,
+  taskId: string,
 };
 
 export interface Task {
@@ -44,7 +45,7 @@ export class ShellRunTask implements Task {
   constructor(id: string, command: string, deps: string[]) {
     this.id = id;
     this.command = command;
-    this.dependencies = deps;
+    this.dependencies = deps ?? [];
   }
 
   async spawn(): Promise<TaskResults> {
@@ -60,11 +61,13 @@ export class ShellRunTask implements Task {
         success: (stderr) ? false : true,
         output: stdout,
         error: stderr,
+        taskId: this.id,
       };
     } catch (error) {
       return {
         success: false,
         error,
+        taskId: this.id,
       };
     }
   }
