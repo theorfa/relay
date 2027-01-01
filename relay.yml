@@ -1,0 +1,16 @@
+max_concurrency: 256
+
+default:
+  agent:
+    backend: opencode
+    model: qwen3.5:9b
+
+tasks:
+  - id: research
+    kind: agentic
+    input: Investigate the feature
+  - id: implementation
+    kind: agentic
+    dependsOn:
+      - research
+    input: Implement the feature.
